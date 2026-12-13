@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff0f4" />
+  <title>For Icha — 22 & Blooming</title>
+  <style>
+    :root {
+      --pink:#f5b9ca; --pink-dark:#d66f91; --lavender:#dcd2f6;
+      --cream:#fffaf5; --ink:#493744; --muted:#806d7a;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;min-height:100vh;color:var(--ink);
+      font-family:"Trebuchet MS","Segoe UI",sans-serif;overflow-x:hidden;
+      background:
+        radial-gradient(circle at 9% 13%,#ffe0e9 0 9%,transparent 10%),
+        radial-gradient(circle at 91% 11%,#e9e2ff 0 10%,transparent 11%),
+        linear-gradient(145deg,#fff7f2,#fff0f5 55%,#f4f0ff);
+    }
+    button{font:inherit}
+    .page{width:min(920px,92%);margin:auto;padding:30px 0 55px}
+    .topline{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+    .pill{border:1px solid #efcbd7;background:#ffffffa6;padding:8px 13px;border-radius:999px}
+    .hero{text-align:center;padding:60px 12px 28px}
+    .eyebrow{color:var(--pink-dark);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.76rem}
+    h1{margin:14px 0 12px;font:500 clamp(2.8rem,8vw,5.7rem)/.98 Georgia,serif}
+    h1 span{color:var(--pink-dark);font-style:italic}
+    .subtitle{color:var(--muted);font-size:clamp(1rem,2.5vw,1.12rem);line-height:1.75;max-width:590px;margin:18px auto 0}
+    .card{background:#ffffffd1;border:1px solid #f4dce5;border-radius:28px;box-shadow:0 18px 55px #a77c8d1c;backdrop-filter:blur(8px)}
+    .surprise{max-width:650px;margin:20px auto 0;padding:28px 22px 30px;text-align:center}
+    .hint{color:var(--muted);margin:5px 0 20px;font-size:.95rem}
+    .envelope-wrap{perspective:900px;display:flex;justify-content:center;padding:8px 0 18px}
+    .envelope{position:relative;width:220px;height:145px;border:0;cursor:pointer;background:transparent;padding:0;transition:transform .25s;filter:drop-shadow(0 12px 12px #b77c9033)}
+    .envelope:hover{transform:translateY(-5px) rotate(-1deg)}
+    .env-back{position:absolute;inset:0;background:#eaa5bb;border-radius:9px}
+    .env-front{position:absolute;inset:0;background:#f5c2d0;clip-path:polygon(0 100%,50% 42%,100% 100%);border-radius:0 0 9px 9px}
+    .env-flap{position:absolute;inset:0;background:#f8d5df;clip-path:polygon(0 0,100% 0,50% 57%);transform-origin:top;transition:transform .7s;z-index:3;border-radius:8px 8px 0 0}
+    .seal{position:absolute;z-index:4;left:50%;top:55%;transform:translate(-50%,-50%);width:39px;height:39px;display:grid;place-items:center;border-radius:50%;background:#fff4f6;color:#d56d8d;font-size:1.2rem;transition:opacity .25s}
+    .letter-peek{position:absolute;z-index:2;left:13px;right:13px;top:12px;height:112px;background:#fffaf4;border-radius:5px;transition:transform .7s}
+    .envelope.open .env-flap{transform:rotateX(180deg)}
+    .envelope.open .letter-peek{transform:translateY(-65px)}
+    .envelope.open .seal{opacity:0}
+    .primary,.secondary{border:0;border-radius:999px;padding:13px 22px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+    .primary{background:var(--pink-dark);color:white;box-shadow:0 8px 18px #d96f9140}
+    .secondary{background:#f2eafa;color:#66527d}
+    .primary:hover,.secondary:hover{transform:translateY(-2px)}
+    .letter{display:none;max-width:700px;margin:22px auto 0;padding:30px clamp(20px,5vw,44px);animation:rise .7s ease both}
+    .letter.show{display:block}
+    .letter h2{font:500 clamp(1.7rem,5vw,2.35rem) Georgia,serif;margin:0 0 18px}
+    .letter p{color:#665565;line-height:1.9;margin:0 0 14px}
+    .sign{margin-top:24px;color:var(--pink-dark);font:italic 1.25rem Georgia,serif}
+    .tiny-note{text-align:center;color:#9a8291;font-size:.83rem;margin-top:16px}
+    .wish{margin:28px auto 0;max-width:650px;padding:25px 22px;text-align:center}
+    .wish h3{font:500 1.6rem Georgia,serif;margin:0 0 10px}
+    .wish p{color:var(--muted);line-height:1.7;margin:0 auto 17px;max-width:490px}
+    .timeline{max-width:650px;margin:24px auto 0;padding:22px;text-align:center}
+    .timeline .year{font:italic 1.5rem Georgia,serif;color:var(--pink-dark)}
+    footer{text-align:center;color:#9b8491;font-size:.8rem;margin-top:35px}
+    .floaties{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+    .floaty{position:absolute;bottom:-50px;opacity:.6;animation:floatUp linear infinite}
+    .confetti{position:fixed;top:-20px;z-index:10;pointer-events:none;animation:fall 3.2s linear forwards}
+    @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes floatUp{to{transform:translateY(-115vh) rotate(360deg);opacity:0}}
+    @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+    @media(max-width:520px){.page{padding-top:22px}.hero{padding-top:48px}.surprise{padding:24px 14px}.topline{font-size:.66rem}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <div class="floaties" id="floaties" aria-hidden="true"></div>
+  <main class="page">
+    <div class="topline"><span class="pill">a little birthday love</span><span>made with ♡</span></div>
+
+    <header class="hero">
+      <div class="eyebrow">✦ chapter 22 begins ✦</div>
+      <h1>Happy Birthday,<br><span>Icha!</span></h1>
+      <p class="subtitle">22 looks good on you! Semoga hari ini dipenuhi tawa, hal-hal manis, dan doa-doa baik yang diam-diam sedang menuju kamu. ♡</p>
+    </header>
+
+    <section class="card surprise">
+      <div class="eyebrow">psst… a little surprise for you</div>
+      <h2 style="font:500 1.8rem Georgia,serif;margin:10px 0 4px">A letter from your old friend</h2>
+      <p class="hint">Klik amplopnya, Cha. Tenang, isinya bukan undangan arisan. 😌</p>
+      <div class="envelope-wrap">
+        <button class="envelope" id="envelope" aria-label="Buka amplop kejutan" aria-expanded="false">
+          <span class="env-back"></span><span class="letter-peek"></span><span class="env-front"></span><span class="env-flap"></span><span class="seal">♡</span>
+        </button>
+      </div>
+      <button class="primary" id="openBtn">Open your little surprise ✨</button>
+    </section>
+
+    <section class="card letter" id="letter" aria-live="polite">
+      <h2>Dear Icha,</h2>
+      <p>Selamat ulang tahun yang ke-22th, Nurhaliza! 🎂 Nggak terasa ya, kita sudah berteman sejak 2013. Dari zaman yang rasanya masih kanak-kanak dan sering main bareng sampai sekarang, ternyata kita sudah tumbuh sejauh ini.</p>
+      <p>Sekarang mungkin kita nggak sesering dulu main atau ketemu. Masing-masing punya kehidupan, kesibukan, dan jalan yang sedang dijalani. Tapi menurutku, jarang bertemu bukan berarti pertemanan jadi hilang. Ada orang-orang yang tetap punya tempat sendiri dalam cerita hidup kita, dan kamu salah satunya. 🤍</p>
+      <p>Di usia 22th ini, semoga kamu selalu diberi kesehatan, kebahagiaan, hati yang tenang, rezeki yang lancar, dan keberanian untuk mengejar semua hal yang kamu impikan. Semoga setiap langkahmu dipertemukan dengan banyak kebaikan.</p>
+      <p>Apalagi tahun depan katanya mau masuk babak baru menuju pernikahan! Aaaa, ikut senang dengarnya. 🥹 Semoga semua persiapannya dilancarkan, dimudahkan, dan semoga kelak perjalanan barumu dipenuhi cinta, kesabaran, saling pengertian, serta kebahagiaan yang terus tumbuh setiap hari.</p>
+      <p>Terima kasih sudah jadi bagian dari perjalanan pertemanan sejak 2013. Walaupun sekarang nggak selalu punya waktu untuk bertemu, semoga kita tetap bisa saling mendoakan dan punya kesempatan untuk bikin cerita-cerita baru lagi.</p>
+      <p>Enjoy your day, Cha. Jangan lupa bahagia, makan enak, dan hari ini boleh banget jadi manusia paling dimanja. Besok kita kembali lagi ke realita, menghadapi kehidupan yang super sibuk, segudang aktivitas, dan drama yang entah kapan ada habisnya. WKWKWK. Semangat terus ya! 💗</p>
+      <div class="sign">With love & good wishes,<br>your friend since 2013 ♡</div>
+      <div class="tiny-note">P.S. Kue virtual ini bebas kalori. Ambil sepuasnya. 🍰</div>
+    </section>
+
+    <section class="card timeline">
+      <div class="eyebrow">since 2013</div>
+      <div class="year">from then, to now, and all the good things ahead</div>
+      <p style="color:#806d7a;line-height:1.75;margin:12px 0 0">Banyak hal berubah seiring waktu, tapi kenangan baik tetap punya caranya sendiri untuk tinggal. Here's to friendship, growth, and new beginnings.</p>
+    </section>
+
+    <section class="card wish">
+      <h3>Make a little wish…</h3>
+      <p>Tarik napas, tutup mata sebentar, lalu titipkan satu doa untuk chapter barumu. Ready to celebrate?</p>
+      <button class="secondary" id="confettiBtn">Yes, celebrate! 🎉</button>
+    </section>
+
+    <footer>thoughtfully designed & coded · for Icha's 22nd birthday</footer>
+  </main>
+
+  <script>
+    const envelope = document.getElementById('envelope');
+    const openBtn = document.getElementById('openBtn');
+    const letter = document.getElementById('letter');
+    let isOpen = false;
+
+    function openSurprise() {
+      if (isOpen) {
+        letter.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      isOpen = true;
+      envelope.classList.add('open');
+      envelope.setAttribute('aria-expanded', 'true');
+      openBtn.textContent = 'Your letter is waiting below ♡';
+      letter.classList.add('show');
+      setTimeout(() => letter.scrollIntoView({ behavior: 'smooth', block: 'center' }), 450);
+      celebrate(35);
+    }
+    envelope.addEventListener('click', openSurprise);
+    openBtn.addEventListener('click', openSurprise);
+
+    function celebrate(amount = 45) {
+      const symbols = ['🎉', '✨', '💗', '🌸', '⭐'];
+      for (let i = 0; i < amount; i++) {
+        const piece = document.createElement('span');
+        piece.className = 'confetti';
+        piece.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.fontSize = (14 + Math.random() * 18) + 'px';
+        piece.style.animationDuration = (2.2 + Math.random() * 2) + 's';
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 4500);
+      }
+    }
+    document.getElementById('confettiBtn').addEventListener('click', () => celebrate(75));
+
+    const floaties = document.getElementById('floaties');
+    ['♡', '✦', '✿', '·'].forEach((symbol, index) => {
+      for (let i = 0; i < 5; i++) {
+        const item = document.createElement('span');
+        item.className = 'floaty';
+        item.textContent = symbol;
+        item.style.left = Math.random() * 100 + 'vw';
+        item.style.animationDuration = (12 + Math.random() * 14) + 's';
+        item.style.animationDelay = (-Math.random() * 20) + 's';
+        item.style.fontSize = (16 + Math.random() * 20) + 'px';
+        item.style.color = index % 2 ? '#d99ab0' : '#b5a6df';
+        floaties.appendChild(item);
+      }
+    });
+  </script>
+</body>
+</html>
